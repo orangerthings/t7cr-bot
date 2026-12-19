@@ -13,6 +13,10 @@ async def get_time_from_api():
     return data
 
 class ExtensionCog(commands.Cog):
+    def __init__(self, bot: commands.Bot):
+        self.bot = bot
+        self.update_time.start()
+
     extension_commands = app_commands.Group(name="time", description="Commands related to time.", guild_only=True)
     @extension_commands.command(name="today", description="the date today in the minecraft server")
     async def today(self, interaction: discord.Interaction):
