@@ -1,0 +1,32 @@
+import discord
+from discord import app_commands
+from discord.ext import commands, tasks
+import json
+import requests
+
+import utils.jsondata as jsondata
+
+async def get_time_from_api():
+    endpoint = "https://localhost:1337/api/time"
+    response = requests.get(endpoint)
+    data = response.json()
+    return data
+
+class ExtensionCog(commands.Cog):
+    extension_commands = app_commands.Group(name="time", description="Commands related to time.", guild_only=True)
+    @extension_commands.command(name="today", description="the date today in the minecraft server")
+    async def today(self, interaction: discord.Interaction):
+        data = await get_time_from_api()
+        await interaction.response.send_message(f"Today's date in the Minecraft server is: {data['day']}/{data['month']}/{data['year']}")
+        
+    @tasks.loop(seconds=10)
+    async def update_time(self):
+        time_channel_id = jsondata.read_json("config.json").get("time_channel_id")
+        if time_channel_id:
+            channel = self.bot.get_channel(time_channel_id)
+            data = await get_time_from_api()
+            await channel.edit(name=f"{data['day']}/{data['month']}/{data['year']}-Ingame")
+            
+async def setup(bot: commands.Bot):
+    await bot.add_cog(ExtensionCog(bot))
+    print("Time extension loaded")
