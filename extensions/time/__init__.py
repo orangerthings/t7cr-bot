@@ -14,7 +14,7 @@ class ExtensionCog(commands.Cog):
         self.update_time.start()
 
     async def get_time_from_api(self):
-        endpoint = "https://localhost:1337/api/time"
+        endpoint = "http://localhost:1337/api/time"
         async with self.session.get(endpoint) as resp:
             resp.raise_for_status()
             return await resp.json()
@@ -36,7 +36,11 @@ class ExtensionCog(commands.Cog):
             channel = self.bot.get_channel(time_channel_id)
             data = await self.get_time_from_api()
             await channel.edit(name=f"{data['days']}-{data['months']}-{data['years']}-Ingame")
-            
+    
+    @update_time.before_loop
+    async def before_update_time(self):
+        await self.bot.wait_until_ready()
+
 async def setup(bot: commands.Bot):
     await bot.add_cog(ExtensionCog(bot))
     print("Time extension loaded")
