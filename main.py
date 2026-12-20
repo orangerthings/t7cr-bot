@@ -22,6 +22,7 @@ bot = DiscordBot(command_prefix="/", help_command=None, intents=intents)
 DISCORD_BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN")
 
 async def main():
+    discord.utils.setup_logging()
     async with bot:
         await bot.start(DISCORD_BOT_TOKEN)
 
