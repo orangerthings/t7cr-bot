@@ -31,7 +31,7 @@ class ExtensionCog(commands.Cog):
 
     @tasks.loop(seconds=10)
     async def update_time(self):
-        time_channel_id = jsondata.read_json("config.json").get("time_channel_id")
+        time_channel_id = jsondata.read_json("extensions/time/config.json").get("time_channel_id")
         if time_channel_id:
             channel = self.bot.get_channel(time_channel_id)
             data = await self.get_time_from_api()
