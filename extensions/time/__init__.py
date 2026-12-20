@@ -10,7 +10,7 @@ import utils.jsondata as jsondata
 class ExtensionCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
-        self.session: aiohttp.ClientSession
+        self.session = aiohttp.ClientSession()
         self.update_time.start()
 
     async def get_time_from_api(self):
