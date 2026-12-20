@@ -6,7 +6,6 @@ import requests
 
 import utils.jsondata as jsondata
 
-
 class ExtensionCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
@@ -23,7 +22,11 @@ class ExtensionCog(commands.Cog):
     async def today(self, interaction: discord.Interaction):
         data = await self.get_time_from_api()
         await interaction.response.send_message(f"Today's date in the Minecraft server is: {data['day']}/{data['month']}/{data['year']}")
-        
+
+    @extension_commands.command(name="ping", description="ping")
+    async def ping(self, interaction: discord.Interaction):
+        await interaction.response.send_message("Release me!")
+
     @tasks.loop(seconds=10)
     async def update_time(self):
         time_channel_id = jsondata.read_json("config.json").get("time_channel_id")
