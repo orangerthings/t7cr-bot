@@ -35,7 +35,7 @@ class ExtensionCog(commands.Cog):
         if time_channel_id:
             channel = self.bot.get_channel(time_channel_id)
             data = await self.get_time_from_api()
-            await channel.edit(name=f"{data['days']}/{data['months']}/{data['years']}-Ingame")
+            await channel.edit(name=f"{data['days']}-{data['months']}-{data['years']}-Ingame")
             
 async def setup(bot: commands.Bot):
     await bot.add_cog(ExtensionCog(bot))
