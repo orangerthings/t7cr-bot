@@ -23,7 +23,7 @@ class ExtensionCog(commands.Cog):
     @extension_commands.command(name="today", description="the date today in the minecraft server")
     async def today(self, interaction: discord.Interaction):
         data = await self.get_time_from_api()
-        await interaction.response.send_message(f"Today's date in the Minecraft server is: {data['day']}/{data['month']}/{data['year']}")
+        await interaction.response.send_message(f"Today's date in the Minecraft server is: {data['days']}/{data['months']}/{data['years']}")
 
     @extension_commands.command(name="ping", description="ping")
     async def ping(self, interaction: discord.Interaction):
@@ -35,7 +35,7 @@ class ExtensionCog(commands.Cog):
         if time_channel_id:
             channel = self.bot.get_channel(time_channel_id)
             data = await self.get_time_from_api()
-            await channel.edit(name=f"{data['day']}/{data['month']}/{data['year']}-Ingame")
+            await channel.edit(name=f"{data['days']}/{data['months']}/{data['years']}-Ingame")
             
 async def setup(bot: commands.Bot):
     await bot.add_cog(ExtensionCog(bot))
